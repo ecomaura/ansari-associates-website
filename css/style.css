@@ -56,7 +56,7 @@ p{overflow-wrap:anywhere}
 .bt{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 /* hero */
 .hero,.phero{position:relative;overflow:hidden;isolation:isolate}
-.hbg{position:absolute;inset:0;z-index:-2;background:#eaf0e2 url("../assets/img/hero-bg.svg?v=1.0.0") center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate}
+.hbg{position:absolute;inset:0;z-index:-2;background:#eaf0e2 url("../assets/img/hero-bg.svg?v=1.0.1") center/cover no-repeat;animation:kb 22s ease-in-out infinite alternate}
 .hero::before,.phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.93) 38%,rgba(255,255,255,.25) 100%)}
 @keyframes kb{to{transform:scale(1.08) translate(-1.5%,1%)}}
 .hero{min-height:clamp(520px,78vh,700px);display:flex;align-items:center}
@@ -207,3 +207,8 @@ body.no .nav{transform:none}
 }
 @media(max-width:380px){.logo img{width:165px}.btn{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}[data-r]{opacity:1;transform:none}}
+/* compact header buttons */
+.hdr .btn{padding:9px 18px;font-size:.86rem;border-radius:7px;gap:8px;border-width:1.5px}
+.hdr .btn .ic,.hdr .btn .wa{width:1.1em;height:1.1em}
+.nav{font-size:.9rem}
+@media(max-width:960px){.nav{font-size:1rem}.hdr .nm{padding:11px 18px;font-size:.92rem}}

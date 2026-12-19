@@ -2,7 +2,7 @@
 """Builds every page of the Ansari & Associates site.  Run: python3 build.py
 Bump V to bust caches for CSS / logo / JS links on every page."""
 import urllib.parse as up, os
-V = "1.0.0"
+V = "1.0.1"
 WA = "919702803836"
 ADDR = "Office No. 6, 1st Floor, Guru Krupa Apartment, Santoshi Nagar, Opp. Mittal Ground, Mumbra, Dist. Thane – 400612."
 MAIL = "ansariassociates72@gmail.com"
