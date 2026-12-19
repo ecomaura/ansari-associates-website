@@ -2,7 +2,7 @@
 """Builds every page of the Ansari & Associates site.  Run: python3 build.py
 Bump V to bust caches for CSS / logo / JS links on every page."""
 import urllib.parse as up, os
-V = "1.0.1"
+V = "1.0.2"
 WA = "919702803836"
 ADDR = "Office No. 6, 1st Floor, Guru Krupa Apartment, Santoshi Nagar, Opp. Mittal Ground, Mumbra, Dist. Thane – 400612."
 MAIL = "ansariassociates72@gmail.com"
@@ -45,8 +45,29 @@ WAI = ('<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
 def r(i=0, k=""):
     return f' data-r="{k}" style="--d:{i*0.08:.2f}s"'
 
+# Illustrative Pexels photography. Team headshots stay as placeholders until real portraits are supplied.
+PHOTO_IDS = {
+    "hero": 7433874,
+    "about": 7433848,
+    "office": 8296970,
+    "income tax": 8296970,
+    "gst": 7821546,
+    "business compliance": 6285072,
+    "advisory": 7821671,
+}
+def photo_url(label):
+    key = label.lower()
+    photo_id = PHOTO_IDS["hero"]
+    for term, candidate in PHOTO_IDS.items():
+        if term != "hero" and term in key:
+            photo_id = candidate
+            break
+    return f"https://images.pexels.com/photos/{photo_id}/pexels-photo-{photo_id}.jpeg?auto=compress&cs=tinysrgb&w=1600"
+
 def ph(label, ar="4/3", i=0):
-    return f'<div class="ph" role="img" aria-label="{label} placeholder" style="--ar:{ar}"{r(i,"z")}>{ic("img")}<span>{label}</span></div>'
+    if label in ("Nizam Ansari", "Team member"):
+        return f'<div class="ph" role="img" aria-label="{label} portrait pending" style="--ar:{ar}"{r(i,"z")}>{ic("img")}<span>{label}</span></div>'
+    return f'<div class="ph photo" style="--ar:{ar}"{r(i,"z")}><img src="{photo_url(label)}" alt="{label} — illustrative stock photograph" loading="lazy" decoding="async"></div>'
 
 def btn(t, href, cls="", icon="arrow", ext=False):
     x = ' target="_blank" rel="noopener"' if ext else ""
