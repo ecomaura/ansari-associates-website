@@ -2,7 +2,7 @@
 """Builds every page of the Ansari & Associates site.  Run: python3 build.py
 Bump V to bust caches for CSS / logo / JS links on every page."""
 import urllib.parse as up, os
-V = "1.0.2"
+V = "1.1.0"
 WA = "919702803836"
 ADDR = "Office No. 6, 1st Floor, Guru Krupa Apartment, Santoshi Nagar, Opp. Mittal Ground, Mumbra, Dist. Thane – 400612."
 MAIL = "ansariassociates72@gmail.com"
@@ -54,6 +54,13 @@ PHOTO_IDS = {
     "gst": 7821546,
     "business compliance": 6285072,
     "advisory": 7821671,
+    "registration": 8296970,
+    "licences": 6285072,
+    "tax, accounts": 8296970,
+    "hr, payroll": 7433848,
+    "gem": 6285072,
+    "dispute": 7821671,
+    "technology": 7821546,
 }
 def photo_url(label):
     key = label.lower()
@@ -106,19 +113,18 @@ def header(active):
 </div></header><div class="ov"></div>
 <main id="main">'''
 
-def cta(t="Ready to get your taxes sorted?", s="Send us a message on WhatsApp and we will tell you which documents to share. No jargon, no pressure."):
+def cta(t="Need help with registration or compliance?", s="Send us a message on WhatsApp and we will tell you which documents to share. No jargon, no pressure."):
     return f'''<section class="cta"><div class="wrap"><div class="cbox"{r(0,"z")}>
 <div><h2>{t}</h2><p>{s}</p></div>
 <div class="cb">{btn("Chat on WhatsApp", wa(), "wa", "wa", True)}{btn("Call 97028 03836", f"tel:+{WA}", "ow", "phone")}</div></div></div></section>'''
 
 def footer():
     ql = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
-    sv = "".join(f'<li><a href="services.html#{a}">{t}</a></li>' for a, t in
-                 [("income-tax", "Income Tax Services"), ("gst", "GST Services"), ("business", "Business Compliance"), ("advisory", "Advisory &amp; Support")])
+    sv = "".join(f'<li><a href="services.html#{a}">{t}</a></li>' for a, _, t, _, _ in SV)
     return f'''</main>
 <footer class="ft"><div class="wrap"><div class="fg">
 <div><img class="fl" src="assets/logo.svg?v={V}" alt="Ansari &amp; Associates" width="230" height="42">
-<p>Reliable, accurate and timely Income Tax and GST support for individuals, businesses and professionals in Mumbra, Thane and beyond.</p></div>
+<p>Business registration, licences, GST, tax, compliance, HR and technology support from Mumbra, Thane.</p></div>
 <div><h3>Quick links</h3><ul>{ql}</ul></div>
 <div><h3>Services</h3><ul>{sv}</ul></div>
 <div><h3>Contact</h3><ul class="fc">
@@ -127,7 +133,7 @@ def footer():
 <li>{ic("mail")}<a href="mailto:{MAIL}">{MAIL}</a></li>
 <li>{WAI}<a href="{wa()}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
 </div><div class="fb"><span>© <span id="yr">2026</span> Ansari &amp; Associates. All rights reserved.</span>
-<span>Content on this site is general guidance, not a substitute for professional advice.</span></div></div></footer>
+<span>A private consultancy, not affiliated with any government body. We do not provide legal advice or representation. Content is general guidance.</span></div></div></footer>
 <a class="wf" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WAI}<span class="wt">Chat with us</span></a>
 <script src="js/main.js?v={V}" defer></script></body></html>'''
 
@@ -142,22 +148,33 @@ def phero(t, sub, crumb):
 <h1{r(0)}>{t}</h1><p{r(1)}>{sub}</p></div></section>'''
 
 SV = [
- ("income-tax", "calc", "Income Tax Services", "Return filing, tax planning and advisory.",
-  ["ITR filing for salaried, business and professional income", "Capital gains, rental and other income", "Notices, rectification and refund follow-up", "Advance tax estimates and tax-saving planning"]),
- ("gst", "file", "GST Services", "Registration, return filing and compliance.",
-  ["New GST registration and amendments", "Monthly and quarterly return filing", "Input tax credit reconciliation", "Notice replies, cancellation and revocation support"]),
- ("business", "brief", "Business Compliance", "Support for MSMEs, traders and professionals.",
-  ["Udyam (MSME) registration", "Bookkeeping support and financial statements", "TDS return filing", "Help with other statutory registrations"]),
- ("advisory", "users", "Advisory &amp; Support", "Expert guidance on tax, GST and statutory matters.",
-  ["Old vs new tax regime comparison", "Planning for tax-saving investments", "Deadline reminders so nothing is missed", "Ongoing answers over WhatsApp"]),
+ ("business", "brief", "Business Registration", "Help with forming your business and the related formalities.",
+  ["Private Limited Company registration", "Limited Liability Partnership (LLP) registration", "One Person Company (OPC) registration", "Public Limited and Section 8 Company registration"]),
+ ("licences", "shield", "Licences &amp; Registrations", "Licences, certifications and brand protection.",
+  ["FSSAI food licence registration and renewal", "Importer Exporter Code (IEC) registration and modification", "Trademark registration, objections and copyright", "BIS and ISO certification support"]),
+ ("gst", "file", "GST Services", "Registration and ongoing GST compliance.",
+  ["GST registration", "GST return filing", "GST registration modification", "GST registration cancellation"]),
+ ("income-tax", "calc", "Tax, Accounts &amp; Statutory", "Income tax, bookkeeping and employee-related compliance.",
+  ["Income Tax Return (ITR) filing", "Tax planning and consultancy", "Online bookkeeping and accounting", "PF/EPF and ESIC registration and returns"]),
+ ("hr", "users", "HR, Payroll &amp; HRMS", "Workforce records and routine HR workflows.",
+  ["Employee records, documents and digital onboarding", "Attendance and shifts, including web and mobile marking", "Leave applications, approvals, balances and holidays", "Payroll and workforce administration"]),
+ ("advisory", "target", "Corporate Compliance &amp; Advisory", "Support for startups, MSMEs and established businesses.",
+  ["Corporate compliance and filings", "Corporate risk and governance support", "Virtual CXO services", "Strategic advisory"]),
+ ("gem", "store", "GeM &amp; Tender Support", "For businesses that want to sell to government buyers.",
+  ["GeM registration", "GeM bid drafting and tender responses", "Eligibility and document review", "Technical response formatting and submission guidance"]),
+ ("disputes", "headset", "Dispute &amp; Consumer Support", "Digital ways to take up disputes and complaints.",
+  ["Online Dispute Resolution (ODR) support", "Consumer complaint support for purchases and services", "Help organising documents for your case", "Referral to a qualified lawyer where legal help is needed"]),
+ ("technology", "trend", "Technology &amp; Digital", "IT, marketing and marketplace services.",
+  ["Digital marketing and creative solutions", "Software, website and CRM support", "AI automation, cloud and cybersecurity", "Marketplace registration, listing and management"]),
 ]
 
 FAQ = [
- ("Which documents do I need to file my income tax return?", "Usually PAN, Aadhaar, Form 16 or salary slips, bank statements, interest certificates and investment proofs. If you have business or capital gains income, we will send you a tailored checklist."),
- ("Is GST registration compulsory for my business?", "It depends on your turnover, the type of goods or services you supply and whether you sell across states or online. Message us your business details and we will confirm whether you need it."),
- ("I received a notice from the tax department. What should I do?", "Do not ignore it, as notices carry reply deadlines. Send us a photo or PDF on WhatsApp and we will explain what it means and prepare the response."),
- ("Can I get help entirely over WhatsApp?", "Yes. You can share documents, ask questions and get updates on WhatsApp. For anything that needs a discussion, you are welcome to visit our Mumbra office."),
- ("How will I know when my return or GST filing is complete?", "We confirm every filing with an acknowledgement copy and remind you before the next due date."),
+ ("Which business structure can you help me register?", "Private Limited, LLP, One Person Company, Public Limited and Section 8 companies. The right choice and the documents needed depend on your circumstances."),
+ ("What documents are needed for company registration?", "Commonly director photographs, PAN, Aadhaar or other identity proof, address proof, a recent electricity bill and, where applicable, a no-objection certificate."),
+ ("How long is a trademark registration valid?", "It is generally valid for 10 years and can be renewed. Classes 1 to 34 cover goods and classes 35 to 45 cover services."),
+ ("Which ISO standard should I choose?", "It depends on your activity and goals. Common examples are ISO 9001, ISO 27001 and ISO 14001. Businesses of different sizes can apply."),
+ ("Can HRMS work for remote or field teams?", "Yes. Employees can mark attendance on mobile or web, and leave, payroll and employee records can be managed alongside it."),
+ ("Is GST registration compulsory for my business?", "It depends on your turnover, business activity and the tax rules in force. Share your details and we will check."),
 ]
 
 def acc(items):
@@ -173,31 +190,31 @@ def home():
            ("headset", "Direct access", "You talk to the person doing your work, not a call centre."), ("lock", "Confidential", "Your documents and financial details stay private."),
            ("trend", "Tax-smart advice", "We look for legitimate ways to reduce your tax outgo."), ("bell", "Proactive reminders", "A nudge on WhatsApp before every deadline.")]
     w = "".join(f'<div class="card flat"{r(i)}><span class="ib">{ic(a)}</span><h3>{b}</h3><p>{c}</p></div>' for i, (a, b, c) in enumerate(why))
-    steps = [("Share your documents", "Send photos or PDFs on WhatsApp or email."), ("We review everything", "We check, calculate and flag anything missing."),
-             ("We file and confirm", "Filing is done and you receive the acknowledgement."), ("Stay supported", "Get reminders and answers all year round.")]
+    steps = [("Tell us what you need", "We identify the service that applies."), ("Share your documents", "Send your details and supporting documents."),
+             ("Review and filing", "We check requirements, prepare and file or coordinate."), ("Updates and outcome", "We handle queries and share the certificate or result.")]
     st = "".join(f'<li{r(i)}><b>{i+1}</b><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(steps))
-    who = [("users", "Salaried individuals"), ("store", "Traders &amp; shop owners"), ("brief", "Professionals"), ("target", "Startups &amp; MSMEs"), ("book", "Freelancers"), ("shield", "Senior citizens")]
+    who = [("users", "Salaried individuals"), ("store", "Small businesses"), ("brief", "Professionals"), ("target", "Startups &amp; MSMEs"), ("book", "Established companies"), ("shield", "Institutions")]
     wh = "".join(f'<div class="chip"{r(i)}>{ic(a)}<span>{b}</span></div>' for i, (a, b) in enumerate(who))
     tm = "".join(f'<figure class="card flat tm"{r(i)}><div class="stars">{ic("star")*5}</div><blockquote>Replace this with a genuine client testimonial about the service, the speed or the support received.</blockquote><figcaption><b>Client name</b><span>Business type, City</span></figcaption></figure>' for i in range(3))
-    return head("Ansari &amp; Associates | Income Tax &amp; GST Consultants in Mumbra, Thane", "Reliable, accurate and timely Income Tax and GST consultancy for individuals, businesses and professionals in Mumbra, Thane.") + header("index.html") + f'''
+    return head("Ansari &amp; Associates | Registration, Tax &amp; Compliance in Mumbra, Thane", "Business registration, licences, GST, tax, compliance, HR and technology support in Mumbra, Thane.") + header("index.html") + f'''
 <section class="hero"><div class="hbg"></div><div class="wrap hw"><div class="hc">
-<p class="kick"{r(0)}>Tax <i></i> GST <i></i> Compliance</p>
-<h1{r(1)}>Income Tax &amp; GST Consultancy Services</h1>
-<p class="lead"{r(2)}>Reliable, accurate and timely solutions for individuals, businesses and professionals.</p>
+<p class="kick"{r(0)}>Registration <i></i> Tax <i></i> Compliance</p>
+<h1{r(1)}>Business Registration, Tax &amp; Compliance Services</h1>
+<p class="lead"{r(2)}>One place for registrations, licences, GST, tax, HR and corporate support.</p>
 <div class="bt"{r(3)}>{btn("Our Services", "services.html", "", "")}{btn("Contact Us", "contact.html", "o", "")}</div></div>
-<aside class="glass"{r(4,"l")}><div class="gi">{WAI}</div><div><b>Free first consultation</b><span>Ask your tax or GST question on WhatsApp</span></div>
+<aside class="glass"{r(4,"l")}><div class="gi">{WAI}</div><div><b>Free first consultation</b><span>Ask your business or tax question on WhatsApp</span></div>
 <a class="gl" href="{wa()}" target="_blank" rel="noopener" aria-label="Start WhatsApp chat">{ic("arrow")}</a></aside></div></section>
 <section class="trust"><div class="wrap tg">{t}</div></section>
-{sec("Comprehensive Tax &amp; GST Solutions", "From a single return to year-round compliance, everything is handled under one roof.", f'<div class="grid g4">{cards}</div>', "", "Our Services")}
+{sec("Our services", "From starting a business to running it day to day.", f'<div class="grid g3">{cards}</div>', "", "Our Services")}
 <section class="sec alt"><div class="wrap split"><div>{ph("About us image", "5/4")}</div><div>
 <div class="eb l"{r()}><i></i><span>About Ansari &amp; Associates</span></div>
-<h2{r(1)}>Your local tax partner in Mumbra</h2>
-<p class="body"{r(2)}>We help individuals and businesses stay compliant without the stress. Our approach is simple: explain things clearly, file accurately and keep you informed at every step.</p>
-<ul class="tick">{"".join(f'<li{r(3+i)}>{ic("check")}<span>{x}</span></li>' for i, x in enumerate(["Clear, jargon-free guidance", "Careful review before every filing", "Reachable on WhatsApp, phone and in person"]))}</ul>
+<h2{r(1)}>One point of contact for your business</h2>
+<p class="body"{r(2)}>We support startups, small businesses, established companies and institutions, with a focus on clarity, consistency and accountability.</p>
+<ul class="tick">{"".join(f'<li{r(3+i)}>{ic("check")}<span>{x}</span></li>' for i, x in enumerate(["Defined workflows and timelines", "Progress updates through the process", "A single point of contact for support"]))}</ul>
 <div{r(6)}>{btn("More about us", "about.html")}</div></div></div></section>
 <section class="stats"><div class="wrap sg">{"".join(f'<div{r(i)}><b data-n="{n}" data-s="{s}">0</b><span>{l}</span></div>' for i, (n, s, l) in enumerate([(10, "+", "Years of experience"), (1000, "+", "Returns filed"), (500, "+", "GST clients"), (98, "%", "On-time filings")]))}</div></section>
 {sec("Why clients choose us", "Small details that make filing feel easy.", f'<div class="grid g3">{w}</div>', "", "Why Us")}
-{sec("How it works", "Four simple steps from first message to filed return.", f'<ol class="steps">{st}</ol>', "alt", "Our Process")}
+{sec("How it works", "Four steps from first enquiry to outcome. Steps and timelines vary by service.", f'<ol class="steps">{st}</ol>', "alt", "Our Process")}
 {sec("Who we help", "Whatever your work or income source, we have you covered.", f'<div class="chips">{wh}</div>', "", "Clients")}
 {sec("What clients say", "", f'<div class="grid g3">{tm}</div>', "alt", "Testimonials")}
 {sec("Frequently asked questions", "Quick answers to what people ask us most.", acc(FAQ), "narrow", "FAQ")}
@@ -209,11 +226,11 @@ def about():
             ("clock", "Punctuality", "Deadlines are planned for, not chased at the last minute."), ("headset", "Care", "Every client gets patient, personal attention.")]
     v = "".join(f'<div class="card flat"{r(i)}><span class="ib">{ic(a)}</span><h3>{b}</h3><p>{c}</p></div>' for i, (a, b, c) in enumerate(vals))
     team = "".join(f'<div class="card flat team"{r(i)}>{ph(n, "1/1")}<h3>{n}</h3><p>{d}</p></div>' for i, (n, d) in enumerate([("Nizam Ansari", "Income Tax &amp; GST Consultant"), ("Team member", "Role / designation"), ("Team member", "Role / designation")]))
-    return head("About Us | Ansari &amp; Associates", "Learn about Ansari & Associates, income tax and GST consultants serving Mumbra and Thane.") + header("about.html") + phero("About Ansari &amp; Associates", "Practical tax and GST support from a team you can actually reach.", "About Us") + f'''
+    return head("About Us | Ansari &amp; Associates", "Learn about Ansari & Associates, business compliance and tax support in Mumbra, Thane.") + header("about.html") + phero("About Ansari &amp; Associates", "Business compliance and corporate support from a team you can reach.", "About Us") + f'''
 <section class="sec"><div class="wrap split"><div>
-<h2{r()}>Making compliance simple for everyday people and businesses</h2>
-<p class="body"{r(1)}>Ansari &amp; Associates is an Income Tax and GST consultancy based in Mumbra, Thane. We started with a simple idea: tax work should be clear, accurate and on time.</p>
-<p class="body"{r(2)}>Today we support salaried individuals, traders, professionals and growing businesses with filings, registrations, notices and everyday advice. Replace this paragraph with your own story, milestones and credentials.</p></div>
+<h2{r()}>Support beyond one-time registration</h2>
+<p class="body"{r(1)}>Ansari &amp; Associates is based in Mumbra, Thane. We bring business registration, licences, GST and tax, regulatory compliance, HR and payroll, technology and corporate support together.</p>
+<p class="body"{r(2)}>Our focus is ongoing compliance, operational clarity, workforce systems and corporate risk and governance support, with defined workflows and clear accountability.</p></div>
 <div>{ph("Office or team photo", "4/3")}</div></div></section>
 <section class="stats"><div class="wrap sg">{"".join(f'<div{r(i)}><b data-n="{n}" data-s="{s}">0</b><span>{l}</span></div>' for i, (n, s, l) in enumerate([(10, "+", "Years of experience"), (1000, "+", "Returns filed"), (500, "+", "GST clients"), (98, "%", "On-time filings")]))}</div></section>
 {sec("What we stand for", "", f'<div class="grid g4">{v}</div>', "", "Our Values")}
@@ -229,13 +246,15 @@ def services():
         rows += f'''<section class="sec{" alt" if i % 2 == 0 else ""}" id="{a}"><div class="wrap split{" rev" if i % 2 else ""}"><div>{ph(c.replace("&amp;", "&") + " image", "4/3")}</div><div>
 <span class="ib big"{r()}>{ic(b)}</span><h2{r(1)}>{c}</h2><p class="body"{r(2)}>{d}</p><ul class="tick"{r(3)}>{li}</ul>
 <div class="bt"{r(4)}>{btn("Ask on WhatsApp", msg, "wa", "wa", True)}{btn("Contact us", "contact.html", "o", "")}</div></div></div></section>'''
-    return head("Services | Ansari &amp; Associates", "Income tax return filing, GST registration and returns, business compliance and advisory services in Mumbra, Thane.") + header("services.html") + phero("Comprehensive Tax &amp; GST Solutions", "Everything from a single return to year-round compliance.", "Services") + rows + sec("Not sure what you need?", "Tell us about your situation and we will point you in the right direction.", f'<div class="center"{r()}>{btn("Describe your case on WhatsApp", wa(), "wa", "wa", True)}</div>', "", "") + footer()
+    return head("Services | Ansari &amp; Associates", "Company registration, licences, GST, tax, HR, compliance, GeM and technology services in Mumbra, Thane.") + header("services.html") + phero("Our services", "Registration, licences, tax, compliance, HR and technology support.", "Services") + rows + sec("Not sure what you need?", "Tell us about your situation and we will point you in the right direction.", f'<div class="center"{r()}>{btn("Describe your case on WhatsApp", wa(), "wa", "wa", True)}</div>', "", "") + footer()
 
 # ---------------- INFORMATION ----------------
 def information():
     docs = {
      "Individuals": ["PAN and Aadhaar", "Form 16 or salary slips", "Bank statements and interest certificates", "Investment and insurance proofs", "Rent receipts or home loan statements"],
      "GST registration": ["PAN of proprietor or entity", "Aadhaar and photograph", "Business address proof", "Bank account details", "Partnership deed or incorporation papers, if applicable"],
+     "Company registration": ["Director photographs", "PAN and Aadhaar or identity proof", "Address proof", "Recent electricity bill", "No-objection certificate, where applicable"],
+     "PF registration": ["Authorised signatory identity details", "PAN", "Bank proof or cancelled cheque", "Registered office electricity bill", "Business licence documents, where applicable"],
      "Business filing": ["Sales and purchase invoices", "Bank statements", "Previous returns and GST login details", "Expense bills and vouchers", "Loan and asset details"]}
     tabs = "".join(f'<button class="tb{" on" if i == 0 else ""}" data-t="t{i}">{k}</button>' for i, k in enumerate(docs))
     pan = "".join(f'<ul class="tick tpn{" on" if i == 0 else ""}" id="t{i}">' + "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in v) + '</ul>' for i, v in enumerate(docs.values()))
@@ -245,7 +264,7 @@ def information():
     tips = [("book", "Keep records organised", "Save invoices, bank statements and proofs by month to make filing quicker."), ("bell", "Track due dates", "Late filing can lead to fees and interest, so note dates early."),
             ("shield", "Verify before you file", "Check AIS/26AS and GST data matches your own records.")]
     tp = "".join(f'<div class="card flat"{r(i)}><span class="ib">{ic(a)}</span><h3>{b}</h3><p>{c}</p></div>' for i, (a, b, c) in enumerate(tips))
-    return head("Information | Ansari &amp; Associates", "Document checklists, key due dates and tax tips from Ansari & Associates.") + header("information.html") + phero("Helpful Tax &amp; GST Information", "Checklists, key dates and practical tips in plain language.", "Information") + f'''
+    return head("Information | Ansari &amp; Associates", "Document checklists, key due dates and tax tips from Ansari & Associates.") + header("information.html") + phero("Helpful business &amp; tax information", "Checklists, key dates and practical tips in plain language.", "Information") + f'''
 {sec("Documents checklist", "Choose what you need to file and see what to keep ready.", f'<div class="tabs"{r()}><div class="tl" role="tablist">{tabs}</div>{pan}</div>', "narrow", "Be Prepared")}
 {sec("Key due dates", "Common deadlines. Dates can change through government notifications, so confirm with us before you file.", f'<div class="tw"{r()}><table><thead><tr><th>Filing</th><th>What it covers</th><th>Usual due date</th></tr></thead><tbody>{rowsd}</tbody></table></div>', "alt", "Deadlines")}
 {sec("Smart habits", "", f'<div class="grid g3">{tp}</div>', "", "Tips")}
