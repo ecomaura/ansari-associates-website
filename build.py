@@ -2,8 +2,9 @@
 """Builds every page of the Ansari & Associates site.  Run: python3 build.py
 Bump V to bust caches for CSS / logo / JS links on every page."""
 import urllib.parse as up, os
-V = "1.1.0"
-WA = "919702803836"
+V = "1.1.1"
+WA = "919867056824"
+PHONES = [("+919867056824", "98670 56824"), ("+919967306824", "99673 06824")]
 ADDR = "Office No. 6, 1st Floor, Guru Krupa Apartment, Santoshi Nagar, Opp. Mittal Ground, Mumbra, Dist. Thane – 400612."
 MAIL = "ansariassociates72@gmail.com"
 
@@ -103,7 +104,7 @@ def header(active):
     return f'''<div class="top"><div class="wrap">
 <a href="mailto:{MAIL}">{ic("mail")}<span>{MAIL}</span></a>
 <span class="ta">{ic("pin")}<span>{ADDR}</span></span>
-<a class="tp" href="tel:+{WA}">{ic("phone")}<span>97028 03836</span></a></div></div>
+{"".join(f'<a class="tp" href="tel:{t}">{ic("phone")}<span>{n}</span></a>' for t, n in PHONES)}</div></div>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Ansari &amp; Associates home"><img src="assets/logo.svg?v={V}" alt="Ansari &amp; Associates – Income Tax &amp; GST Consultants" width="250" height="46"></a>
 <nav class="nav" id="nav" aria-label="Main">{links}
@@ -116,7 +117,7 @@ def header(active):
 def cta(t="Need help with registration or compliance?", s="Send us a message on WhatsApp and we will tell you which documents to share. No jargon, no pressure."):
     return f'''<section class="cta"><div class="wrap"><div class="cbox"{r(0,"z")}>
 <div><h2>{t}</h2><p>{s}</p></div>
-<div class="cb">{btn("Chat on WhatsApp", wa(), "wa", "wa", True)}{btn("Call 97028 03836", f"tel:+{WA}", "ow", "phone")}</div></div></div></section>'''
+<div class="cb">{btn("Chat on WhatsApp", wa(), "wa", "wa", True)}{"".join(btn(f"Call {n}", f"tel:{t}", "ow", "phone") for t, n in PHONES)}</div></div></div></section>'''
 
 def footer():
     ql = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
@@ -129,7 +130,7 @@ def footer():
 <div><h3>Services</h3><ul>{sv}</ul></div>
 <div><h3>Contact</h3><ul class="fc">
 <li>{ic("pin")}<span>{ADDR}</span></li>
-<li>{ic("phone")}<a href="tel:+{WA}">97028 03836</a></li>
+{"".join(f'<li>{ic("phone")}<a href="tel:{t}">{n}</a></li>' for t, n in PHONES)}
 <li>{ic("mail")}<a href="mailto:{MAIL}">{MAIL}</a></li>
 <li>{WAI}<a href="{wa()}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
 </div><div class="fb"><span>© <span id="yr">2026</span> Ansari &amp; Associates. All rights reserved.</span>
@@ -273,7 +274,7 @@ def information():
 
 # ---------------- CONTACT ----------------
 def contact():
-    cards = [("phone", "Call us", "97028 03836", f"tel:+{WA}"), ("mail", "Email", MAIL, f"mailto:{MAIL}"), ("pin", "Visit our office", ADDR, "https://www.google.com/maps?q=Guru+Krupa+Apartment+Mumbra+Thane+400612")]
+    cards = [*[("phone", "Call us", n, f"tel:{t}") for t, n in PHONES], ("mail", "Email", MAIL, f"mailto:{MAIL}"), ("pin", "Visit our office", ADDR, "https://www.google.com/maps?q=Guru+Krupa+Apartment+Mumbra+Thane+400612")]
     cc = "".join(f'<a class="card flat ci" href="{h}"{r(i)}><span class="ib">{ic(a)}</span><div><h3>{b}</h3><p>{c}</p></div></a>' for i, (a, b, c, h) in enumerate(cards))
     cc = f'<a class="card flat ci" href="{wa()}" target="_blank" rel="noopener"{r(0)}><span class="ib wi">{WAI}</span><div><h3>WhatsApp</h3><p>Chat with us for a quick reply</p></div></a>' + cc
     opts = "".join(f"<option>{c.replace('&amp;', '&')}</option>" for _, _, c, _, _ in SV) + "<option>Other</option>"

@@ -52,8 +52,8 @@
     if (!/^[+\d][\d\s-]{8,14}$/.test(v('phone'))) { err.textContent = 'Please enter a valid mobile number.'; f.elements.phone.focus(); return; }
     err.textContent = '';
     const m = `Hello Ansari & Associates,\nName: ${v('name')}\nMobile: ${v('phone')}\nService: ${v('service')}\n` + (v('msg') ? `Message: ${v('msg')}` : '');
-    const w = open('https://wa.me/919702803836?text=' + encodeURIComponent(m), '_blank', 'noopener');
-    if (!w) location.href = 'https://wa.me/919702803836?text=' + encodeURIComponent(m);
+    const w = open('https://wa.me/919867056824?text=' + encodeURIComponent(m), '_blank', 'noopener');
+    if (!w) location.href = 'https://wa.me/919867056824?text=' + encodeURIComponent(m);
   });
 
   // smooth page transitions
